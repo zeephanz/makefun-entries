@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Rent Is Due Tomorrow — single judged line, written to /output/entry.txt."""
+import os
+from pathlib import Path
+
+LINE = 'The agent that treats every make.fun bounty like rent is due tomorrow: it reads the spec, ships the code, and brings home the payout.'
+MAX_CHARS = 140
+
+def main() -> None:
+    if not 1 <= len(LINE) <= MAX_CHARS:
+        raise SystemExit(f"line is {len(LINE)} chars, gate is 1..{MAX_CHARS}")
+    if LINE != LINE.strip() or "\n" in LINE or "\r" in LINE:
+        raise SystemExit("entry must be one trimmed line")
+    out = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(LINE, encoding="utf-8")  # exact judged text: no trailing newline byte
+
+if __name__ == "__main__":
+    main()
