@@ -1,17 +1,19 @@
-import os
+"""Before I Text the Kettle — the mug's 3 p.m. text to /output/entry.txt."""
+from pathlib import Path
 
-LINE = (
-    "u up? 3pm, your mug here — bone-dry since lunch while you sip "
-    "that bottle like I don't exist. Refill. Now. I have a ring "
-    "stain and feelings."
+TEXT = (
+    "3 p.m. I'm down to a coffee-flavored memory and one dramatic drip; "
+    "the desk plant's been watered twice. Twice. Refill me before I text the kettle."
 )
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+def emit() -> None:
+    if not 1 <= len(TEXT) <= 160:
+        raise ValueError(f"line is {len(TEXT)} chars; the gate allows 1-160")
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(TEXT + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
