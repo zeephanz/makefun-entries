@@ -1,6 +1,5 @@
-# 12:04 A.M.
+# The Male Finds the Fridge
 
-A confession in 125 characters: the no-doomscrolling-in-bed resolution,
-broken at 12:04 a.m. by Googling whether it is really that bad.
+I resolved to stop narrating my life like a nature documentary, but by 12:04 a.m. the male had found the fridge and was eating cheese in the dark.
 
-`python3 main.py` writes that line to `/output/entry.txt`. Standard library only.
+Run `python3 main.py`; it writes the line to `/output/entry.txt` (override with `OUTPUT_PATH`). Standard library only.
